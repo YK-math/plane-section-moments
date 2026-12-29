@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Concavity and non-concavity of the moments of plane section areas in dimension three"
+  description: >-
+    For convex bodies in three-dimensional space, the (1+2q)-th root of the mean q-th moment of the areas of the plane
+    sections is concave under Minkowski addition for 0 < q <= 5/2 and for q = 3, with equality only for homothetic
+    bodies. For every real q >= 8 it is not concave.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.MG, math.FA]
+  msc2020: ["52A40", "52A22", "52A15", "52A38"]
+
+sources:
+  - title: "Concavity and non-concavity of the moments of plane section areas in dimension three (manuscript of the maintainer)"
+    type: original-proof
+    relationship: other
+    note: >-
+      Unpublished and unrefereed. The formalized theorems are a part of it. For q = 3 the formal proof uses a different
+      identity for the average over the planes parallel to a line; the other steps are the same.
+  - title: "Informal notes on moments of plane section areas, generated with AI systems (unpublished)"
+    type: other
+    relationship: background
+    note: >-
+      The arguments for the concavity come from these notes. They also contain results for 5/2 < q < 3, stability
+      estimates, and counterexamples for exponents below 8, which are not formalized here.
+  - title: "Brunn-Minkowski inequalities for chord integrals"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2611.34385"
+    note: >-
+      H. Li, Y. Wan and Y. Zhang, version 2. Problem 10.3 is the question studied here, for sections of any dimension.
+      The inequality is proved there for planes in dimension three if 1 <= q <= 3/2 or q = 2.
+  - title: "Nonuniqueness for chord and higher-dimensional intersection measures"
+    type: paper
+    relationship: background
+    url: "https://doi.org/10.6084/m9.figshare.35232295"
+    note: >-
+      E. Badalov, figshare, 5 December 2026. Theorem 3 contains counterexamples for all real q >= 20.
+
+status:
+  scope: >-
+    Concavity with the equality case for 0 < q <= 5/2 (any distribution of the normal) and for q = 3 (any distribution
+    of the direction of a line parallel to the plane), and failure of concavity for every real q >= 8. The range 5/2 < q < 3, stability
+    estimates, and exponents between 3 and 8 are not formalized. The Python program in the repository belongs to an
+    informal argument and is not connected with the Lean proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "AI-generated informal notes with the arguments for the concavity"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Argument for q >= 8 with fixed side ratios; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems at the request
+    of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    The area of a section is the Euclidean area of its translate in the plane through the origin. The mean over the
+    sphere uses Mathlib's surface measure, normalized by the average. Planes parallel to a random line are given by an
+    orthonormal pair orthogonal to the line and a uniform angle in (-pi, pi), without normalization. The number R in the
+    statement for q >= 8 depends on q.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system in a separate session compared the formal statements with the informal theorems. No human expert has
+    reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: PlaneSections
+  statements:
+    - source: "Concavity for 0 < q <= 5/2 and q = 3 with the uniform distribution, and the equality case"
+      lean: "PlaneSections.sectionMoment_concave"
+      module: Solution
+      status: proved
+    - source: "Concavity for 0 < q <= 5/2 with any distribution of the normal, and the equality case"
+      lean: "PlaneSections.avgMoment_concave"
+      module: Solution
+      status: proved
+    - source: "Concavity for q = 3 with any distribution of the direction of a line parallel to the plane, and the equality case"
+      lean: "PlaneSections.pencilMoment_concave"
+      module: Solution
+      status: proved
+    - source: "Failure of concavity for every real q >= 8"
+      lean: "PlaneSections.sectionMoment_not_concave"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, the Palomar submission template, and the Brunn-Minkowski library of Jonathan Ho, ported by William M. Feldman."
